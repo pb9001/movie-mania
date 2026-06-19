@@ -40,7 +40,7 @@ function App() {
       <div className="search">
         <input
           type="text"
-          placeholder="Enter movie name..."
+          placeholder="Search for movies..."
           onChange={(e) => setQuery(e.target.value)}
         />
         <button onClick={fetchMovies}>Search</button>
