@@ -34,26 +34,66 @@ function App() {
   return (
     <div className="app">
 
-      <h1 className="title">MOVIE MANIA</h1>
-      <p className="subtitle">Search your favourite movies instantly</p>
+      {/* Navbar */}
+      <header className="navbar">
+        <div className="logo-title">MOVIE MANIA</div>
 
-      <div className="search">
-        <input
-          type="text"
-          placeholder="Search for movies..."
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        <button onClick={fetchMovies}>Search</button>
-      </div>
+        <ul className="nav-links">
+          <li>Home</li>
+          <li>Movies</li>
+          <li>TV Shows</li>
+          <li>Awards</li>
+          <li>Celebrities</li>
+        </ul>
 
+        <div className="nav-right">
+          <button className="login-btn">Login</button>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="hero">
+        <div className="overlay">
+
+          <h1>Discover Your Next Movie</h1>
+          <p>Search thousands of movies instantly with Movie Mania</p>
+
+          <div className="hero-search">
+            <input
+              type="text"
+              placeholder="Search movies..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") fetchMovies();
+              }}
+            />
+
+            <button onClick={fetchMovies}>Search</button>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Loading */}
       {loading && <p className="info">Loading...</p>}
 
+      {/* Error Message */}
       {message && (
         <p className="info error">
           {message} "{query}"
         </p>
       )}
 
+      {/* Results Header */}
+      {movies.length > 0 && (
+        <section className="results">
+          <h2>🎬 Search Results</h2>
+          <p className="movie-count">{movies.length} movies found</p>
+        </section>
+      )}
+
+      {/* Movies Grid */}
       <div className="container">
         {movies.map((movie) => (
           <Card key={movie.imdbID} movie={movie} />
