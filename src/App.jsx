@@ -78,7 +78,6 @@ function App() {
               onChange={(e) => setQuery(e.target.value)}
             />
 
-            {/* Button kept for UI */}
             <button>Search</button>
           </div>
 
