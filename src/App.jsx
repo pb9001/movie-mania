@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import Card from "./Card";
 import "./App.css";
@@ -9,8 +9,11 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
-  const fetchMovies = async () => {
-    if (!query.trim()) return;
+  const fetchMovies = async (searchText) => {
+    if (!searchText.trim()) {
+      setMovies([]);
+      return;
+    }
 
     setLoading(true);
     setMessage("");
@@ -18,7 +21,7 @@ function App() {
     const key = "b0104fc3";
 
     const res = await axios.get(
-      `https://www.omdbapi.com/?apikey=${key}&s=${query}`
+      `https://www.omdbapi.com/?apikey=${key}&s=${searchText}`
     );
 
     if (res.data.Response === "True") {
@@ -30,6 +33,15 @@ function App() {
 
     setLoading(false);
   };
+
+  // Debouncing
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchMovies(query);
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [query]);
 
   return (
     <div className="app">
@@ -64,28 +76,23 @@ function App() {
               placeholder="Search movies..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") fetchMovies();
-              }}
             />
 
-            <button onClick={fetchMovies}>Search</button>
+            {/* Button kept for UI */}
+            <button>Search</button>
           </div>
 
         </div>
       </section>
 
-      {/* Loading */}
       {loading && <p className="info">Loading...</p>}
 
-      {/* Error Message */}
       {message && (
         <p className="info error">
           {message} "{query}"
         </p>
       )}
 
-      {/* Results Header */}
       {movies.length > 0 && (
         <section className="results">
           <h2>🎬 Search Results</h2>
@@ -93,7 +100,6 @@ function App() {
         </section>
       )}
 
-      {/* Movies Grid */}
       <div className="container">
         {movies.map((movie) => (
           <Card key={movie.imdbID} movie={movie} />
